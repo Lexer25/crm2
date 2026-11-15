@@ -190,12 +190,13 @@ public function action_index($filter = null)
 
     // В режиме архива по умолчанию не загружаем весь архив,
     // пока пользователь явно не нажал "Показать все" или не задал поиск
+
     if ($mode === 'archive_mode' && !$show_all && $search_filter === '') {
         $list = array();
     } else {
         $list = $po->getListNowOrder($id_pep, $mode, $user_role, $search_filter, $show_all);
     }
-    
+  
     foreach ($list as &$pep) {
         // Concatenate full name
         $surname = isset($pep['GUEST_SURNAME']) ? $pep['GUEST_SURNAME'] : '';

@@ -114,7 +114,7 @@ public function getListNowOrder($id_pep, $mode = null, $user_role = null, $buro_
 
         $query = DB::query(Database::SELECT, $sql);
         
-        Log::instance()->add(Log::DEBUG, 'SQL Query: ' . $sql);
+        Log::instance()->add(Log::DEBUG, '117 SQL Query: ' . $sql);
         if ($user_role == 3) {
             $user = new User();
             $query->param(':id_org', $user->id_org);

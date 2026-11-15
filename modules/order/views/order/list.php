@@ -27,7 +27,7 @@ if ($alert) { ?>
                 echo '<span>'.__('Список заявок'). ' '. __('(всего заявок: :count)', array(':count' => count($people))).'</span>';
                 break;
             case 'archive_mode':
-                echo '<span>'.__('guests.titleinArchive'). ' '. __('guest.countArchive', array(':count' => count($people))).'</span>22';
+                echo '<span>'.__('guests.titleinArchive'). ' '. __('guest.countArchive', array(':count' => count($people))).'</span>';
                 break;
             default:
                 echo '<span>'.__('guests.unknow').'</span>';
