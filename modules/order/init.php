@@ -5,5 +5,5 @@
  */
 
 // Bump this value when you change the order module.
-define('ORDER_MODULE_VERSION', '4.6.2');
+define('ORDER_MODULE_VERSION', '4.6.3');
 

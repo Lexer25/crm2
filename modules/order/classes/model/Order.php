@@ -143,7 +143,7 @@ public function getListNowOrder($id_pep, $mode = null, $user_role = null, $buro_
 
     // Выполняем основной запрос (на fb)
     $sql_for_exec = str_replace(':baseWhere', $baseWhere, $sql);
-    Log::instance()->add(Log::DEBUG, 'SQL Query: ' . $sql_for_exec);
+    Log::instance()->add(Log::INFO, 'SQL Query: ' . $sql_for_exec);
 
     $query = DB::query(Database::SELECT, $sql_for_exec);
 
@@ -249,7 +249,7 @@ public function getListNowOrder($id_pep, $mode = null, $user_role = null, $buro_
         unset($r);
     }
 
-    Log::instance()->add(Log::DEBUG, 'Execution Time: ' . (microtime(true) - $start));
+    Log::instance()->add(Log::INFO, 'Execution Time: ' . (microtime(true) - $start));
     return $result;
 }
 

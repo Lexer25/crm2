@@ -1487,7 +1487,7 @@ case 'newguestorder3':
             $pd = new PD($id_pep);
             $signature_url = $pd->getSignatureUrl($id_pep);
             $signature_path = $pd->checkSignatureSingle($id_pep);
-            $org_tree = Model::Factory('Company')->getOrgList();
+            //$org_tree = Model::Factory('Company')->getOrgList();
             $fl = $this->session->get('alert');
             $arrAlert = $this->session->get('arrAlert');
             
@@ -1582,7 +1582,7 @@ case 'newguestorder3':
                 ->bind('signature_path', $signature_path)
                 ->bind('arrAlert', $arrAlert)
                 ->bind('contact_acl', $contact_acl)
-                ->bind('org_tree', $org_tree)
+               // ->bind('org_tree', $org_tree)
                 ->bind('full_name', $full_name)
                 ->bind('force_org', $force_org)
                 ->bind('check_acl', $check_acl)
