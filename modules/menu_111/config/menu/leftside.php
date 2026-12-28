@@ -1,0 +1,279 @@
+<?php defined('SYSPATH' OR die('No direct access allowed.'));
+/**
+ * 06.10.2024
+ * перечень всех пунктов меню
+ * если 'visible' => false, то пункт меню не будет показан
+ * если 'visible' => true или отсутсвует, то пункт меню будет показан
+ * */
+return [
+	'view' => 'templates/menu/sidebar',   // было 'templates/menu/bootstrap/navbar'
+	'items' => [
+		'home'=>[
+					'url'     => '/',
+					'title'   => 'home',
+					'icon'    => 'icon_home.png',
+					'tooltip' => 'home'
+				],
+		'org'=>[
+					'url'     => 'companies',
+					'title'   => 'companies',
+					'icon'    => 'icon_companies.png',
+					'tooltip' => 'Просмотр списка организаций',
+					'attributes'=> ['data-method' => 'ajax'],
+					'items'   => [
+						'list'=>[
+									'url'     => 'companies',
+									'icon'    => '',
+									'title'   => 'sidebar.companieslist',
+									'tooltip' => 'Просмотр списка организаций',
+									'visible' => true,
+								],
+						'add'=>[
+								'url'     => 'companies/edit/0',
+								'icon'    => '',
+								'title'   => 'sidebar.addcompany',
+								'tooltip' => 'Добавление организации'
+							]
+					]
+				],
+	
+		'identity'=>[
+					'url'     => 'identity',
+					'icon'    => 'icon_card.png',
+					'title'   => 'identity',
+					'tooltip' => 'identity',
+					'visible' => true,
+					'items'   => [
+						'list'=>[
+									'url'     => 'cards/select/rfid',
+									'icon'    => '',
+									'title'   => 'sidebar.rfid',
+									'tooltip' => 'sidebar.rfid',
+								],
+						'cardexpired'=>[
+								'url'     => 'cards/expired',
+								'icon'    => '',
+								'title'   => 'sidebar.cardexpired',
+								'tooltip' => 'sidebar.cardexpired'
+							],
+					]
+				],
+		
+		'contact'=>[
+					'url'     => 'contacts',
+					'icon'    => 'icon_contacts.png',
+					'title'   => 'contacts',
+					'tooltip' => 'contacts',
+					'visible' => true,
+					'items'   => [
+						'list'=>[
+									'url'     => 'contacts/disp/activeOnlyList',
+									'icon'    => '',
+									'title'   => 'sidebar.contactslist',
+									'tooltip' => 'sidebar.contactslist',
+								],
+						'add'=>[
+								'url'     => 'contacts/disp/addContact',
+								'icon'    => '',
+								'title'   => 'sidebar.addcontact',
+								'tooltip' => 'sidebar.addcontact'
+							],
+						'fired'=>[
+								'url'     => 'contacts/disp/deletedList',
+								'icon'    => '',
+								'title'   => 'sidebar.deletedcontact',
+								'tooltip' => 'sidebar.deletedcontact'
+							]
+					]
+				],
+		
+		'fastreg'=>[
+					'url'     => 'fastreg',
+					'icon'    => 'icon_contacts.png',
+					'title'   => 'contacts.host',
+					'tooltip' => 'contacts',
+					'visible' => true,
+					'items'   => [
+						'contactslist'=>[
+									'url'     => 'contacts/disp/HostOnlyList',
+									'icon'    => '',
+									'title'   => 'sidebar.contactslist',
+									'tooltip' => 'sidebar.contactslist',
+									'visible' => true,
+								],
+						'hostAddContact'=>[
+								'url'     => 'contacts/disp/hostAddContact',
+								'icon'    => '',
+								'title'   => 'sidebar.addcontact',
+								'tooltip' => 'sidebar.addcontact',
+								'visible' => true,
+							],
+						'hostDeletedList'=>[
+								'url'     => 'contacts/disp/hostDeletedList',
+								'icon'    => '',
+								'title'   => 'sidebar.deletedcontact',
+								'tooltip' => 'sidebar.deletedcontact',
+								'visible' => true,
+							],
+						'hostSetup'=>[
+								'url'     => 'contacts/disp/hostSetup',
+								'icon'    => '',
+								'title'   => 'Настройка',
+								'tooltip' => 'setup',
+								'visible' => true,
+							]
+					]
+				],
+		
+		'passoffice'=>[
+					'url'     => 'passoffice.passoffice',
+					'icon'    => 'icon_guest.png',
+					'title'   => 'passoffice.passoffice',
+					'tooltip' => 'passoffice.passoffice',
+					'visible' => false,
+					'items'   => [
+						'guestslist'=>[
+									'url'     => 'passoffices/guest',
+									'icon'    => '',
+									'title'   => 'passoffice.guestslist',
+									'tooltip' => 'passoffice.guestslist',
+								],
+						'archive'=>[
+									'url'     => 'passoffices/archive',
+									'icon'    => '',
+									'title'   => 'sidebar.archive',
+									'tooltip' => 'sidebar.archive',
+								],
+						'addguest'=>[
+									'url'     => 'passoffices/edit/0/issue',
+									'icon'    => '',
+									'title'   => 'sidebar.addguest',
+									'tooltip' => 'sidebar.addguest',
+								],
+						'menu_events'=>[
+									'url'     => 'passoffices/events',
+									'icon'    => '',
+									'title'   => 'passoffice.menu_events',
+									'tooltip' => 'passoffice.menu_events',
+								],
+						'config'=>[
+									'url'     => 'passoffices/config',
+									'icon'    => '',
+									'title'   => 'sidebar.config',
+									'tooltip' => 'sidebar.config',
+								],
+					]
+				],
+		
+		'order'=>[
+					'url'     => 'order.order',
+					'icon'    => 'icon_guest.png',
+					'title'   => 'Заказ пропусков',
+					'tooltip' => 'order.order',
+					'visible' => true,
+					'items'   => [
+						'guestslist'=>[
+									'url'     => 'order/guest',
+									'icon'    => '',
+									'title'   => 'Список заявок',
+									'tooltip' => 'order.orderlist',
+								],
+						'addorder'=>[
+									'url'     => 'order/archive',
+									'icon'    => '',
+									'title'   => 'sidebar.archive',
+									'tooltip' => 'sidebar.archive',
+								],
+						'addguest'=>[
+									'url'     => 'order/edit/0/issue',
+									'icon'    => '',
+									'title'   => 'sidebar.addguest',
+									'tooltip' => 'sidebar.addguest',
+									'visible' => false,
+								],
+						'addguest2'=>[
+									'url'     => 'order/edit/0/newguest',
+									'icon'    => '',
+									'title'   => 'Регистрация гостя',
+									'tooltip' => 'sidebar.addguest2',
+								],
+						'settings'=>[
+									'url' => 'order/settings',
+									'icon'=>'',
+									'title'=>'Настройки',
+									'tooltip'=>'Настройки',
+									'visible' => false  // было: ($user->id_role === 1) — заменил на false
+								]
+					]
+				],
+		
+		'acl'=>[
+					'url'     => 'acls',
+					'icon'    => 'icon_contacts.png',
+					'title'   => 'acls',
+					'tooltip' => 'sidebar.acls',
+					'visible' => true,
+				],
+				
+		'monitor'=>[
+					'url'     => 'monitors',
+					'icon'    => 'icon_monitor.png',
+					'title'   => 'monitor',
+					'tooltip' => 'sidebar.monitor',
+					'visible' => true,
+				],
+				
+		'doors'=>[
+					'url'     => 'doors',
+					'icon'    => 'icon_contacts.png',
+					'title'   => 'doors.list',
+					'tooltip' => 'doors.list',
+					'visible' => true,
+				],
+				
+		'Reports'=>[
+					'url'     => 'report',
+					'icon'    => 'export.png',
+					'title'   => 'report.reports',
+					'tooltip' => 'report.reports',
+					'visible' => true,
+					'items'   => [
+						'report1'=>[
+									'url'     => 'report/regRegestry',
+									'icon'    => '',
+									'title'   => 'mreport.report1',
+									'tooltip' => 'mreport.report1',
+									'visible' => true,
+								],
+						'history2'=>[
+									'url'     => 'report/history',
+									'icon'    => '',
+									'title'   => 'mreport.history',
+									'tooltip' => 'mreport.history',
+									'visible' => true,
+								],
+						'exportAllContact'=>[
+									'url'     => 'report/allContactsExport',
+									'icon'    => '',
+									'title'   => 'mreport.allcontact',
+									'tooltip' => 'mreport.allcontact',
+									'visible' => true,
+								],
+						'exportAllCard'=>[
+									'url'     => 'report/allCard',
+									'icon'    => '',
+									'title'   => 'Список всех идентификаторов',
+									'tooltip' => 'Идентификаторы и их свойства',
+									'visible' => true,
+								],
+						'regOrderStat'=>[
+									'url'     => 'report/regOrder',
+									'icon'    => '',
+									'title'   => 'Бюро пропусков регистрация',
+									'tooltip' => 'Статистика выданных пропусков в бюро пропусвков',
+									'visible' => true,
+								],
+					]
+				],
+	],
+];

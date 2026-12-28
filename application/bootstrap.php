@@ -1,4 +1,7 @@
 <?php defined('SYSPATH') or die('No direct script access.');
+// Устанавливаем максимальное время жизни сессии на сервере
+ini_set('session.gc_maxlifetime', 43200); // 12 часов
+// Если нужно, можно и cookie_lifetime переопределить, но Kohana сама его выставляет
 
 // -- Environment setup --------------------------------------------------------
 
@@ -108,13 +111,15 @@ if (isset($_SERVER['KOHANA_ENV']))
 Kohana::init(array(
 	'base_url'   => '/crm2/',
 	'index_file'    => FALSE,
-	'errors' => TRUE
+	'errors' => TRUE,
+	'profile' => FALSE
 ));
 
 /**
  * Attach the file write to logging. Multiple writers are supported.
  */
-Kohana::$log->attach(new Log_File(APPPATH.'logs'));
+//Kohana::$log->attach(new Log_File(APPPATH.'logs'));
+Kohana::$log->attach(new Log_File(APPPATH.'logs'), Log::ERROR); // только ошибки
 
 /**
  * Attach a file reader to config. Multiple readers are supported.
@@ -150,6 +155,7 @@ Kohana::modules(array(
 	'setup' => MODPATH.'setup',
 	'doors' => MODPATH.'doors',
 	'scheduler' => MODPATH.'scheduler',
+	'auditlog' => MODPATH.'auditlog'
 	));
 /*
 Добавляю хранение настроек в базе данных

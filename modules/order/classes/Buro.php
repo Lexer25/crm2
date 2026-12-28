@@ -270,8 +270,8 @@ public function getIdBuroForUser($id_pep)
             ->execute(Database::instance($this->base_po));
         $result = $query->as_array();
         $users = Arr::pluck($result, 'id_pep');
-        Log::instance()->add(Log::DEBUG, 'Raw users from bu_conf for id_buro ' . $id_buro . ': ' . print_r($result, true));
-        Log::instance()->add(Log::DEBUG, 'Processed users for id_buro ' . $id_buro . ': ' . implode(',', $users));
+        Log::instance()->add(Log::INFO, 'Raw users from bu_conf for id_buro ' . $id_buro . ': ' . print_r($result, true));
+        Log::instance()->add(Log::INFO, 'Processed users for id_buro ' . $id_buro . ': ' . implode(',', $users));
         return $users;
     }
 

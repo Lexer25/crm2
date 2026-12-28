@@ -310,7 +310,7 @@ class PD {
             }
         }
         
-        Log::instance()->add(Log::DEBUG, 'Found ' . count($files) . ' files in directory: ' . $directory);
+        Log::instance()->add(Log::INFO, 'Found ' . count($files) . ' files in directory: ' . $directory);
         
         return $files;
     }
