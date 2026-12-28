@@ -56,9 +56,26 @@ class Model_Report_regOrder extends Model_Report_Base
 
 			$t1=microtime(true);
 			//echo Debug::vars('12', $post);exit;
+
+			// Дата из поля формы + выбранные пользователем часы и минуты.
+			$date_start = trim((string) Arr::get($post, 'reportdatestart'));
+			$date_end   = trim((string) Arr::get($post, 'reportdateend'));
+
+			$start_hour   = $this->_time_part($post, 'reportdatestart_hour', 23);
+			$start_minute = $this->_time_part($post, 'reportdatestart_minute', 59);
+			$end_hour     = $this->_time_part($post, 'reportdateend_hour', 23);
+			$end_minute   = $this->_time_part($post, 'reportdateend_minute', 59);
+
+			$time_start = sprintf('%02d:%02d', $start_hour, $start_minute);
+			$time_end   = sprintf('%02d:%02d', $end_hour, $end_minute);
+
+			// Firebird ожидает дату со временем в формате ДД.ММ.ГГГГ ЧЧ:ММ:СС.
+			$datetime_start = $date_start.' '.$time_start.':00';
+			$datetime_end   = $date_end.' '.$time_end.':00';
+
 			$_report=new Report();
 			$_report->org=Kohana::$config->load('main')->get('orgname');
-			$_report->titleReport='Выданные пропуска за период с '.Arr::get($post, 'reportdatestart').' по '.Arr::get($post, 'reportdateend');
+			$_report->titleReport='Выданные пропуска за период с '.$date_start.' '.$time_start.' по '.$date_end.' '.$time_end;
 			$_report->dateCreated=date('d.m.Y H:i:s');;
 			$_report->fileName='regOrder_'.Arr::get($post, 'reportdatestart').'-'.Arr::get($post, 'reportdateend');
 		
@@ -94,8 +111,8 @@ class Model_Report_regOrder extends Model_Report_Base
 					where go.timeorder between :date_start and :date_end
 					group by p.id_pep, p.surname, p.name, p.patronymic'
 				)
-					->param(':date_start', Arr::get($post, 'reportdatestart'))
-					->param(':date_end', Arr::get($post, 'reportdateend'))
+					->param(':date_start', $datetime_start)
+					->param(':date_end', $datetime_end)
 					->execute(Database::instance('fb'))
 					->as_array();
 
@@ -113,8 +130,8 @@ class Model_Report_regOrder extends Model_Report_Base
 						and p.id_org in (2,3)
 					group by p2.id_pep'
 				)
-					->param(':date_start', Arr::get($post, 'reportdatestart'))
-					->param(':date_end', Arr::get($post, 'reportdateend'))
+					->param(':date_start', $datetime_start)
+					->param(':date_end', $datetime_end)
 					->execute(Database::instance('fb'))
 					->as_array();
 
@@ -199,6 +216,15 @@ class Model_Report_regOrder extends Model_Report_Base
 	
 	
 	}
-	
+
 }
+
+	/**
+	 * Значение часов или минут из формы в допустимом диапазоне.
+	 */
+	private function _time_part($post, $key, $max)
+	{
+		$value = (int) Arr::get($post, $key, 0);
+		return max(0, min($max, $value));
+	}
 }
